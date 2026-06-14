@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Punjab Kings IPL Analytics Dashboard - Advanced cricket intelligence platform covering seasons 2022-2025 with match analytics, player stats, ML predictions, and more.">
+  <title>PBKS Analytics Engine | Punjab Kings IPL Intelligence 2022-2025</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">PBKS ANALYTICS</div>
+  <div style="color:#5A5A78;font-size:0.8rem;margin-top:8px;font-family:'Inter',sans-serif;">Loading Intelligence Engine...</div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Particle Background -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-dot"></span> PBKS ANALYTICS
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#players">Players</a></li>
+    <li><a href="#matches">Matches</a></li>
+    <li><a href="#opposition">Opposition</a></li>
+    <li><a href="#venues">Venues</a></li>
+    <li><a href="#auction">Auction</a></li>
+    <li><a href="#insights">Insights</a></li>
+  </ul>
+  <div class="nav-controls">
+    <select class="filter-select season-filter" id="global-season-filter" aria-label="Season Filter">
+      <option value="all">All Seasons</option>
+      <option value="2022">IPL 2022</option>
+      <option value="2023">IPL 2023</option>
+      <option value="2024">IPL 2024</option>
+      <option value="2025">IPL 2025</option>
+    </select>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero section visible" id="hero">
+    <div class="hero-badge">● LIVE DATA INTELLIGENCE PLATFORM</div>
+    <h1 class="hero-title">PUNJAB KINGS<br>ANALYTICS ENGINE</h1>
+    <p class="hero-subtitle">Advanced IPL cricket intelligence covering 4 seasons, 59 matches, and 40+ players. Real data. Real insights.</p>
+    <div class="hero-stats">
+      <div class="glass-card stat-card">
+        <div class="stat-icon">🏏</div>
+        <div class="stat-value" id="stat-matches" data-count="59">0</div>
+        <div class="stat-label">Total Matches</div>
+        <div class="stat-change up">2022-2025</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" id="stat-wins" data-count="29">0</div>
+        <div class="stat-label">Victories</div>
+        <div class="stat-change up">▲ 2025 Best</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon">📉</div>
+        <div class="stat-value" id="stat-losses" data-count="29">0</div>
+        <div class="stat-label">Defeats</div>
+        <div class="stat-change down">▼ Improving</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-value" id="stat-avg-score" data-count="170.2">0</div>
+        <div class="stat-label">Avg Score</div>
+        <div class="stat-change up">Per Match</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEASON OVERVIEW ===== -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <span class="section-tag">01 // OVERVIEW</span>
+      <h2 class="section-title">SEASON PERFORMANCE</h2>
+      <p class="section-subtitle">Season-by-season breakdown of Punjab Kings' IPL journey from 2022 to 2025</p>
+    </div>
+
+    <!-- Season Cards -->
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="glass-card stat-card">
+        <div style="font-size:0.7rem;color:#5A5A78;letter-spacing:1px;margin-bottom:4px">IPL 2022</div>
+        <div class="stat-value" style="font-size:1.4rem">7W - 7L</div>
+        <div class="stat-label">6th Place</div>
+        <div class="stat-change down">Did Not Qualify</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div style="font-size:0.7rem;color:#5A5A78;letter-spacing:1px;margin-bottom:4px">IPL 2023</div>
+        <div class="stat-value" style="font-size:1.4rem">6W - 8L</div>
+        <div class="stat-label">8th Place</div>
+        <div class="stat-change down">Did Not Qualify</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div style="font-size:0.7rem;color:#5A5A78;letter-spacing:1px;margin-bottom:4px">IPL 2024</div>
+        <div class="stat-value" style="font-size:1.4rem">5W - 9L</div>
+        <div class="stat-label">9th Place</div>
+        <div class="stat-change down">Did Not Qualify</div>
+      </div>
+      <div class="glass-card stat-card" style="border-color:rgba(237,27,36,0.3);box-shadow:0 0 20px rgba(237,27,36,0.1)">
+        <div style="font-size:0.7rem;color:#ED1B24;letter-spacing:1px;margin-bottom:4px">IPL 2025 ★</div>
+        <div class="stat-value" style="font-size:1.4rem;color:#FFD700">11W - 5L</div>
+        <div class="stat-label">Runners-Up</div>
+        <div class="stat-change up">🏆 Best Ever</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid-3">
+      <div class="glass-card chart-container">
+        <div class="chart-title">WINS vs LOSSES BY SEASON</div>
+        <div style="height:260px"><canvas id="season-wl-chart"></canvas></div>
+      </div>
+      <div class="glass-card chart-container">
+        <div class="chart-title">NET RUN RATE TREND</div>
+        <div style="height:260px"><canvas id="nrr-chart"></canvas></div>
+      </div>
+      <div class="glass-card chart-container">
+        <div class="chart-title">TABLE POSITION TREND</div>
+        <div style="height:260px"><canvas id="position-chart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLAYER ANALYTICS ===== -->
+  <section class="section" id="players">
+    <div class="section-header">
+      <span class="section-tag">02 // PLAYERS</span>
+      <h2 class="section-title">PLAYER ANALYTICS</h2>
+      <p class="section-subtitle">Batting and bowling performance analysis with player comparison engine</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass-card chart-container">
+        <div class="chart-title">TOP RUN SCORERS</div>
+        <div style="height:320px"><canvas id="batting-chart"></canvas></div>
+      </div>
+      <div class="glass-card chart-container">
+        <div class="chart-title">TOP WICKET TAKERS</div>
+        <div style="height:320px"><canvas id="bowling-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Player Comparison -->
+    <div class="glass-card" style="margin-top:24px;padding:28px">
+      <div class="chart-title">PLAYER COMPARISON RADAR</div>
+      <div class="filter-bar">
+        <select class="filter-select" id="player-compare-1" aria-label="Player 1"><option value="">Player 1</option></select>
+        <span style="color:#5A5A78;font-size:0.9rem">vs</span>
+        <select class="filter-select" id="player-compare-2" aria-label="Player 2"><option value="">Player 2</option></select>
+      </div>
+      <div class="radar-wrap"><canvas id="radar-chart" style="max-width:450px;max-height:350px"></canvas></div>
+    </div>
+
+    <!-- Batting Leaders Table -->
+    <div class="glass-card" style="margin-top:24px;padding:24px">
+      <div class="chart-title">BATTING STATISTICS</div>
+      <div class="data-table-wrap">
+        <table class="data-table" id="batting-table">
+          <thead><tr><th>Season</th><th>Player</th><th>M</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th><th>50s</th><th>100s</th><th>4s</th><th>6s</th></tr></thead>
+          <tbody id="batting-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bowling Leaders Table -->
+    <div class="glass-card" style="margin-top:24px;padding:24px">
+      <div class="chart-title">BOWLING STATISTICS</div>
+      <div class="data-table-wrap">
+        <table class="data-table" id="bowling-table">
+          <thead><tr><th>Season</th><th>Player</th><th>M</th><th>Overs</th><th>Wkts</th><th>Econ</th><th>Avg</th><th>Best</th><th>4W</th></tr></thead>
+          <tbody id="bowling-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MATCH ANALYTICS ===== -->
+  <section class="section" id="matches">
+    <div class="section-header">
+      <span class="section-tag">03 // MATCHES</span>
+      <h2 class="section-title">MATCH ANALYTICS</h2>
+      <p class="section-subtitle">Detailed match-by-match breakdown with score trends and win probability analysis</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass-card chart-container">
+        <div class="chart-title">WIN RATE DISTRIBUTION</div>
+        <div style="height:280px"><canvas id="winrate-chart"></canvas></div>
+      </div>
+      <div class="glass-card chart-container">
+        <div class="chart-title">TOSS IMPACT ANALYSIS</div>
+        <div style="height:280px"><canvas id="toss-chart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-top:24px">
+      <div class="chart-container">
+        <div class="chart-title">SCORE PROGRESSION TREND</div>
+        <div style="height:300px"><canvas id="score-trend-chart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-top:24px">
+      <div class="chart-container">
+        <div class="chart-title">SCORE DISTRIBUTION: WINS vs LOSSES</div>
+        <div style="height:320px"><canvas id="score-scatter-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Match Results Table -->
+    <div class="glass-card" style="margin-top:24px;padding:24px">
+      <div class="chart-title">MATCH RESULTS LOG</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Season</th><th>Date</th><th>Opponent</th><th>Venue</th><th>Result</th><th>PBKS</th><th>Opp</th><th>Margin</th></tr></thead>
+          <tbody id="match-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPPOSITION ===== -->
+  <section class="section" id="opposition">
+    <div class="section-header">
+      <span class="section-tag">04 // OPPOSITION</span>
+      <h2 class="section-title">HEAD-TO-HEAD ANALYSIS</h2>
+      <p class="section-subtitle">PBKS performance against every IPL franchise across 2022-2025</p>
+    </div>
+    <div class="glass-card chart-container">
+      <div class="chart-title">OPPOSITION WIN-LOSS RECORD</div>
+      <div style="height:400px"><canvas id="opposition-chart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== VENUES ===== -->
+  <section class="section" id="venues">
+    <div class="section-header">
+      <span class="section-tag">05 // VENUES</span>
+      <h2 class="section-title">VENUE ANALYTICS</h2>
+      <p class="section-subtitle">Stadium-wise performance breakdown with win rates</p>
+    </div>
+    <div class="glass-card chart-container">
+      <div class="chart-title">VENUE PERFORMANCE</div>
+      <div style="height:350px"><canvas id="venue-chart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== AUCTION ===== -->
+  <section class="section" id="auction">
+    <div class="section-header">
+      <span class="section-tag">06 // AUCTION</span>
+      <h2 class="section-title">AUCTION INTELLIGENCE</h2>
+      <p class="section-subtitle">Cost vs Performance analysis — identifying the best and worst investments</p>
+    </div>
+    <div class="glass-card chart-container">
+      <div class="chart-title">AUCTION ROI — PRICE vs PERFORMANCE</div>
+      <div style="height:400px"><canvas id="auction-roi-chart"></canvas></div>
+    </div>
+
+    <div class="glass-card" style="margin-top:24px;padding:24px">
+      <div class="chart-title">KEY AUCTION ACQUISITIONS</div>
+      <div class="data-table-wrap">
+        <table class="data-table" id="auction-table">
+          <thead><tr><th>Season</th><th>Player</th><th>Role</th><th>Price (₹ Cr)</th></tr></thead>
+          <tbody id="auction-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI INSIGHTS ===== -->
+  <section class="section" id="insights">
+    <div class="section-header">
+      <span class="section-tag">07 // AI ENGINE</span>
+      <h2 class="section-title">INTELLIGENCE INSIGHTS</h2>
+      <p class="section-subtitle">AI-powered cricket analytics generating actionable insights from PBKS data</p>
+    </div>
+    <div class="tab-group">
+      <button class="tab-btn active" data-insight="all">All Insights</button>
+      <button class="tab-btn" data-insight="overview">Overview</button>
+      <button class="tab-btn" data-insight="batting">Batting</button>
+      <button class="tab-btn" data-insight="bowling">Bowling</button>
+      <button class="tab-btn" data-insight="strategy">Strategy</button>
+      <button class="tab-btn" data-insight="opposition">Opposition</button>
+      <button class="tab-btn" data-insight="auction">Auction</button>
+      <button class="tab-btn" data-insight="venue">Venue</button>
+    </div>
+    <div class="grid-auto" id="insights-grid"></div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-brand">PBKS ANALYTICS ENGINE</div>
+  <p style="margin-top:8px">Punjab Kings IPL Intelligence Platform • 2022-2025 • Data verified from ESPNcricinfo & IPLT20.com</p>
+  <p style="margin-top:4px;font-size:0.7rem">Built for research and educational purposes. Not affiliated with Punjab Kings or IPL.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/insights.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Populate Tables Inline -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Batting table
+  const bt = document.getElementById('batting-tbody');
+  if(bt) bt.innerHTML = PBKS_DATA.batting.map(b => `<tr>
+    <td>${b.season}</td><td><strong>${b.player}</strong></td><td>${b.m}</td>
+    <td class="highlight">${b.r}</td><td>${b.hs}</td><td>${b.avg}</td>
+    <td>${b.sr}</td><td>${b.fifties}</td><td>${b.hundreds}</td><td>${b.fours}</td><td>${b.sixes}</td>
+  </tr>`).join('');
+
+  // Bowling table
+  const bwt = document.getElementById('bowling-tbody');
+  if(bwt) bwt.innerHTML = PBKS_DATA.bowling.map(b => `<tr>
+    <td>${b.season}</td><td><strong>${b.player}</strong></td><td>${b.m}</td>
+    <td>${b.o}</td><td class="highlight">${b.w}</td><td>${b.econ}</td>
+    <td>${b.avg}</td><td>${b.best}</td><td>${b.fourW}</td>
+  </tr>`).join('');
+
+  // Auction table
+  const at = document.getElementById('auction-tbody');
+  if(at) at.innerHTML = PBKS_DATA.auction.sort((a,b)=>b.price-a.price).map(a => `<tr>
+    <td>${a.season}</td><td><strong>${a.player}</strong></td><td>${a.role}</td>
+    <td class="highlight">₹${a.price} Cr</td>
+  </tr>`).join('');
+});
+</script>
+
+</body>
+</html>
